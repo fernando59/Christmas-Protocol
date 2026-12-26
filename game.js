@@ -587,8 +587,10 @@ document.addEventListener('keydown',e=>{
    if(found===3){
     setLockdown(true);say('¡Archivo bloqueado! El villano está en alerta. Corre a la salida verde.');
     tone(330,.4,.07,'triangle');pathTimer=0;
+    watchedLocker=null;
+    if(mode!=='chase')setMode('patrol');
    }
-   soundPulse={position:player.clone(),radius:difficulty.hearing+3,expires:elapsed+1};if(found<3)say('Prueba registrada: '+near.label);tone(780,.13);$('#record').classList.add('captured');$('#record').textContent='✓ PRUEBA GRABADA';clearTimeout(window.recordTimer);window.recordTimer=setTimeout(()=>{$('#record').classList.remove('captured');$('#record').textContent='● CÁMARA LISTA'},1400);director('proof')}
+   soundPulse=found<3?{position:player.clone(),radius:difficulty.hearing+3,expires:elapsed+1}:null;if(found<3)say('Prueba registrada: '+near.label);tone(780,.13);$('#record').classList.add('captured');$('#record').textContent='✓ PRUEBA GRABADA';clearTimeout(window.recordTimer);window.recordTimer=setTimeout(()=>{$('#record').classList.remove('captured');$('#record').textContent='● CÁMARA LISTA'},1400);director('proof')}
   else if(found===3&&exit.distanceTo(player)<2.3)finish(true);
  }
 });
@@ -705,8 +707,10 @@ function update(dt){
   let target=spot===watchedLocker&&lockerCheck>0?-1.2*Math.min(1,lockerCheck/.65):0;
   spot.hinge.rotation.y+=(target-spot.hinge.rotation.y)*Math.min(1,dt*10);
  }
- let target=mode==='chase'?(canSee?player:(lastSeen||player)):mode==='search'&&searchTarget?searchTarget:pos(...patrol[patrolIndex]);
- if(mode==='patrol'&&enemy.distanceTo(target)<.55){patrolIndex=(patrolIndex+1)%patrol.length;target=pos(...patrol[patrolIndex]);pathTimer=0}
+ // Con la alarma activa, el villano camina hasta el acceso y lo custodia.
+ let guardPost=pos(9,13);
+ let target=mode==='chase'?(canSee?player:(lastSeen||player)):mode==='search'&&searchTarget?searchTarget:lockdown?guardPost:pos(...patrol[patrolIndex]);
+ if(mode==='patrol'&&!lockdown&&enemy.distanceTo(target)<.55){patrolIndex=(patrolIndex+1)%patrol.length;target=pos(...patrol[patrolIndex]);pathTimer=0}
  pathTimer-=dt;if(pathTimer<=0){route=pathTo(enemy,target);pathTimer=mode==='patrol'?.5:.32}
  let oldEnemy=enemy.clone();
  let goal=visible(enemy,target)?target:route[0];
@@ -722,6 +726,11 @@ function update(dt){
    let step=Math.min(d,dt*(mode==='chase'?hunt.chase:mode==='search'?hunt.search:hunt.patrol)*alignment);
    if(walkable(enemy.x+v.x*step,enemy.z+v.z*step))enemy.addScaledVector(v,step);
   }}
+ if(lockdown&&mode==='patrol'&&enemy.distanceTo(guardPost)<.65){
+  let scan= Math.PI+Math.sin(elapsed*1.4)*.95;
+  let delta=Math.atan2(Math.sin(scan-foe.rotation.y),Math.cos(scan-foe.rotation.y));
+  foe.rotation.y+=Math.max(-dt*2.5,Math.min(dt*2.5,delta));
+ }
  let movingEnemy=enemy.distanceToSquared(oldEnemy)>.000001;
  villainMotion.time.value+=dt*(mode==='chase'?13:8);
  villainMotion.walk.value+=(Number(movingEnemy)-villainMotion.walk.value)*Math.min(1,dt*8);
@@ -762,7 +771,7 @@ function update(dt){
  let sector=(Math.round(direction/(Math.PI/4))+8)%8;
  $('#waypoint').textContent=arrows[sector]+' · '+(found===3?'Salida':'Prueba cercana')+' · '+Math.round(waypointTarget.distanceTo(player))+' m';
  $('#progress').textContent=found+' / 3';
- $('#finalAlert').textContent=lockdown?'⚠ ALERTA FINAL · SALIDA ABIERTA':'';
+ $('#finalAlert').textContent=lockdown?'⚠ ALERTA FINAL · VILLANO EN ALERTA':'';
  $('#objective').textContent=found===3?'Llega a la salida verde':'Graba las pruebas de la oficina';
  $('#status').textContent=hiddenSpot?'ESCONDIDO':mode==='chase'?'PERSECUCIÓN':mode==='search'?'BUSCANDO':'SIGILO';
  $('#status').className=mode==='chase'?'danger':'';
@@ -805,7 +814,7 @@ function drawMap(){
  mg.drawImage(mapBase,0,0);
  function dot(p,col,r){let [x,z]=cell(p);mg.fillStyle=col;mg.beginPath();mg.arc((x+.5)*w,(z+.5)*h,r,0,Math.PI*2);mg.fill()}
  evidence.filter(e=>!e.taken).forEach(e=>dot(e.p,'#ffd16c',2.6));dot(exit,lockdown?'#62e49d':'#c8944e',3);
- dot(player,'#f4f7e9',3.5);if(mode==='chase')dot(enemy,'#ff5549',3);
+ dot(player,'#f4f7e9',3.5);if(mode==='chase'||lockdown)dot(enemy,'#ff5549',3);
 }
 let prev=performance.now();
 const cameraDirection=new T.Vector3();

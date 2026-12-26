@@ -1,6 +1,6 @@
 # ¡ATRAPADO! — Christmas Protocol
 
-Juego 3D de terror navideño y sigilo en una alcaldía ficticia de Santa Cruz. El objetivo es registrar tres pruebas y escapar mientras un villano patrulla, escucha, busca y persigue.
+Juego 3D de terror navideño y sigilo en una alcaldía ficticia de Santa Cruz. El objetivo es registrar tres pruebas y escapar mientras un villano patrulla, escucha, busca y persigue. Al registrar la tercera prueba, el villano intenta custodiar la salida.
 
 ## Ejecutar
 
