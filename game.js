@@ -490,7 +490,7 @@ function pathTo(a,b){
 }
 function say(s){aiLine=s;lineTimer=4}
 async function director(event){
- if(elapsed-(lastRequests[event]??-99)<(event==='lost'?2:8)||location.protocol==='file:'||window.staticGame)return;
+ if(elapsed-(lastRequests[event]??-99)<(event==='lost'?2:8)||location.protocol==='file:'||window.staticGame||location.hostname.endsWith('.github.io'))return;
  lastRequests[event]=elapsed;
  let round=roundId,version=modeVersion;
  try{
