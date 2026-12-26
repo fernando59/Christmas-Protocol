@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+!.env.example
+portable-game.html
+portable-preview.html
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¡Atrapado! — Christmas Protocol</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b26;color:#f3e9d1;font:15px system-ui,sans-serif;overflow:hidden}canvas{display:block}body>canvas{position:fixed;inset:0}
+#vignette{outline:5px solid rgba(255,50,35,var(--risk,0));outline-offset:-5px;position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 110px #03080bb0}#vignette.hiddenView{box-shadow:inset 0 0 100px 35px #102b40df}#vignette.alarm{box-shadow:inset 0 0 125px 28px #b31e18bb}
+#hud{position:fixed;inset:0;pointer-events:none;padding:22px;display:flex;justify-content:space-between;align-items:flex-start}
+.panel{background:#10212be8;border:1px solid #70828577;border-radius:13px;padding:13px 16px;box-shadow:0 8px 24px #0004}
+.eyebrow{font-size:10px;letter-spacing:.18em;font-weight:800;color:#e8c67d}.name{font-weight:800;font-size:22px;letter-spacing:-.04em;color:#ffdc88}
+#status,#ai,#flash{font-size:11px;font-weight:800;letter-spacing:.12em;color:#8be2b6}#status.danger{color:#ff7868}
+#finalAlert{font-size:11px;color:#ffad75;font-weight:850;margin-top:7px}#finalAlert:empty{display:none}#awareness{font-size:12px;font-weight:800;color:#8be2b6;margin-top:10px}#awareness::before{content:"●";margin-right:6px}#awareness.seen{color:#ff7868}#awareness.searching{color:#ffd477}#riskTrack{height:5px;background:#53343a;border-radius:5px;margin:4px 0}#riskBar{height:100%;width:100%;background:#ff765f;border-radius:5px}#riskLabel,#remaining{font-size:11px;color:#cbd9df}#cloak{font-size:12px;font-weight:800;color:#d0c4ff;margin-top:9px}#cloak.active{color:#85f5db}#cloakTrack{height:4px;background:#344653;border-radius:5px;margin-top:5px}#cloakBar{height:100%;background:#a899ff;border-radius:5px}#waypoint{color:#ffd47b;font-weight:800;font-size:14px;margin:7px 0}#objective{font-size:14px;margin-top:5px}#progress{font-size:24px;font-weight:800;color:#ffdc88}
+#minimap{width:168px;height:128px;margin-bottom:8px;border-radius:5px}#right{text-align:right}
+#cross{position:fixed;top:50%;left:50%;width:5px;height:5px;background:#fff;border-radius:50%;box-shadow:0 0 5px #000;transform:translate(-50%,-50%);pointer-events:none}
+#prompt{position:fixed;top:58%;left:50%;transform:translateX(-50%);background:#172733df;border-radius:8px;color:#ffe199;font-weight:700;padding:14px 22px;pointer-events:none;white-space:nowrap;border:2px solid #ffcf59;font-size:17px;box-shadow:0 0 24px #ffcf5955}#prompt:empty,#dialogue:empty{display:none}
+#dialogue{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#291a20de;border:1px solid #a85c52;color:#ffd9b8;padding:12px 20px;border-radius:12px;text-align:center;max-width:85%;pointer-events:none}
+#controls{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap;background:#10212bdc;border:1px solid #70828577;border-radius:10px;padding:8px 14px;pointer-events:none}
+#screen,#end{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(100deg,#0b1726ee,#102431ac 58%,#0b172658)}
+#end{display:none;background:#0b1726d9}
+.card{width:min(500px,calc(100vw - 36px));padding:30px;border:1px solid #a188566e;border-radius:20px;background:linear-gradient(145deg,#172d39f5,#101d29f5);box-shadow:0 20px 70px #0007}
+h1{font-size:clamp(38px,6vw,66px);line-height:.95;letter-spacing:-.065em;color:#ffda88;margin:13px 0 7px}
+h2{font-size:26px;color:#f6eedb;margin:0 0 15px;letter-spacing:-.04em}.card p{line-height:1.5;color:#d1dce0}
+.tag{display:inline-block;border:1px solid #a99460;border-radius:20px;padding:5px 10px;font-size:11px;letter-spacing:.13em;color:#efd18e}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;font-size:13px;color:#c8d5d9;margin:16px 0}
+kbd{background:#2b424e;border:1px solid #5a6d75;border-radius:5px;padding:2px 5px;font:700 11px system-ui;color:#f5e6c5}
+#difficulty{background:#213945;color:#ffe2a4;border:1px solid #647783;border-radius:8px;padding:8px;font:700 14px system-ui;margin:0 0 15px 8px}button{border:0;border-radius:10px;background:#f4c76e;color:#172630;font:800 16px system-ui;padding:12px 22px;cursor:pointer}button:hover{background:#ffe19c}
+.small{font-size:11px;color:#91a8b4;margin-top:10px}
+#lockHint{display:none;position:fixed;top:43%;left:50%;transform:translateX(-50%);background:#10212b;padding:12px;border-radius:9px;pointer-events:none}
+#record{position:fixed;right:25px;bottom:68px;border:2px solid #5d7884;background:#10212bd9;border-radius:12px;padding:9px 13px;color:#f7e1b0;font:700 11px system-ui;letter-spacing:.12em;pointer-events:none;opacity:0;transition:opacity .15s}
+#record.captured{opacity:1;color:#8be2b6;border-color:#8be2b6}
+body:has(#screen[style*="display: none"]):not(:has(#end[style*="display: grid"])) #record{opacity:1}
+
+#screen{display:flex;align-items:center;justify-content:flex-start;padding:clamp(20px,5vw,84px);overflow:auto;background:linear-gradient(90deg,#091521fa 0%,#102331f2 29%,#102331a8 51%,#0a172840 80%),linear-gradient(0deg,#08131c99,transparent 35%);isolation:isolate}
+.intro{position:relative;z-index:2;width:min(510px,100%);padding:8px 0;color:#f5edda}
+.introBrand{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:850;letter-spacing:.19em;color:#e4c481}
+.brandMark{display:grid;place-items:center;width:32px;height:32px;border:1px solid #d2ab62;border-radius:50%;font-size:19px}
+.intro i,.introFoot i{font-style:normal;color:#d7ad62}
+.introRule{width:58px;height:3px;background:#e5b76c;margin:22px 0 18px}
+.introTag{font-size:10px;font-weight:800;letter-spacing:.2em;color:#a9c3ca}
+.intro h1{font-size:clamp(48px,7.2vw,108px);line-height:.92;margin:12px 0 0;color:#ffe2a1;text-shadow:0 3px 28px #d9924055;letter-spacing:-.075em}
+.intro h2{font-size:clamp(23px,3vw,40px);font-weight:450;letter-spacing:-.04em;color:#d6e5e8;margin:5px 0 18px}
+.intro .story{font-size:clamp(15px,1.5vw,19px);line-height:1.55;color:#d1dce0;max-width:440px;margin:0 0 19px}
+.mission{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.mission span{border:1px solid #72909b66;border-radius:7px;padding:7px 9px;color:#e6bb70;font-size:11px;font-weight:750;background:#142935a8}
+.mission b{color:#dce6e7;font-size:12px;margin-left:3px}
+#start{display:block;min-width:210px;box-shadow:0 6px 22px #0004;font-size:17px}
+.introSettings{margin:15px 0 8px;color:#d0dce0;font-size:14px;max-width:410px}
+.introSettings summary{cursor:pointer;color:#eed39c;font-weight:700;width:fit-content}
+.settingRow{display:flex;align-items:center;gap:12px;font-size:13px;color:#c4d6dc;margin:8px 0}
+.settingRow label{min-width:85px}
+.settingRow input{accent-color:#f4c76e;max-width:165px}
+#difficulty{margin:0}
+.introFoot{font-size:11px;color:#9cb3be;margin-top:15px}
+.sceneCaption{position:fixed;bottom:26px;right:30px;color:#e1e9e6;font-size:10px;font-weight:750;letter-spacing:.16em;z-index:2;text-shadow:0 1px 8px #000}
+.sceneCaption span{color:#ff7163}
+.snow{position:absolute;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(2px 2px at 18px 30px,#fff5dc 70%,transparent),radial-gradient(1px 1px at 95px 82px,#fff 70%,transparent);background-size:170px 155px,123px 132px;animation:snowfall 18s linear infinite}
+@keyframes snowfall{to{background-position:35px 155px,20px 132px}}
+@media(prefers-reduced-motion:reduce){.snow{animation:none}}
+@media(max-height:650px){#screen{padding:18px 5vw}.introRule{margin:10px 0}.intro h1{font-size:clamp(42px,7vw,70px)}.intro h2{margin-bottom:8px}.intro .story,.mission{margin-bottom:10px}.sceneCaption{display:none}}
+@media(max-width:600px){#screen{background:linear-gradient(90deg,#091521f5,#102331d9)}.sceneCaption{display:none}}
+body:has(#screen:not([style*="display: none"])) #hud,
+body:has(#screen:not([style*="display: none"])) #controls,
+body:has(#screen:not([style*="display: none"])) #cross,
+body:has(#screen:not([style*="display: none"])) #record,
+body:has(#screen:not([style*="display: none"])) #prompt,
+body:has(#screen:not([style*="display: none"])) #dialogue{display:none}
+#pause{display:none;position:fixed;inset:0;place-items:center;background:#091521c9;z-index:10}
+.pauseCard{width:min(380px,calc(100vw - 36px));border:1px solid #b28d56;border-radius:18px;padding:26px;background:#142733;box-shadow:0 20px 60px #0008}
+.pauseCard h2{font-size:38px;color:#ffe0a0;margin:10px 0 0}.pauseCard p{color:#bdcdd2}
+.pauseActions{display:grid;gap:9px}.pauseActions button:not(:first-child){background:#263d49;color:#e4e9e7;border:1px solid #506771}
+#lockerView{display:none;position:fixed;inset:0;z-index:4;pointer-events:none}
+#lockerView svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 18px #0008)}
+.inLocker #lockerView{display:block}
+.inLocker #hud,.inLocker #controls,.inLocker #cross,.inLocker #prompt,.inLocker #record,.inLocker #dialogue{display:none}
+.lockerTop,.lockerExit{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;color:#ccdddc;text-shadow:0 2px 5px #000;font-size:12px;font-weight:750;letter-spacing:.12em}
+.lockerExit #lockerWarning:not(:empty){display:block;color:#ff9b79;text-align:center;margin-bottom:10px}.lockerTop{top:8%}.lockerTop span{color:#8be2b6}.lockerExit{bottom:8%;letter-spacing:.02em;font-size:15px}
+#controls span[id^="Key"]{display:inline-block;padding:2px 4px;margin:0 1px;border:1px solid #536875;border-radius:4px;font-weight:700}
+#controls .pressed{background:#f4c76e;color:#172630}
+#movementHint{position:fixed;bottom:58px;left:50%;transform:translateX(-50%);pointer-events:none;color:#ffe0a0;background:#142733df;border-radius:8px;font-size:13px;padding:6px 12px}
+#movementHint:empty,.inLocker #movementHint,body:has(#screen:not([style*="display: none"])) #movementHint{display:none}
+#end{z-index:12;background:radial-gradient(ellipse at center,#263842 0%,#0a1622 75%);padding:20px}
+#end .card{border:1px solid #947b51;text-align:center;width:min(530px,100%)}
+#end h1{font-size:clamp(34px,5vw,60px);line-height:1.05;overflow-wrap:anywhere;margin:15px 0}
+.ended #lockerView,.ended #hud,.ended #controls,.ended #cross,.ended #prompt,.ended #record,.ended #dialogue,.ended #movementHint{display:none!important}
+</style></head><body>
+<div id="vignette"></div>
+<div id="hud"><div class="panel"><div class="eyebrow">SANTA CRUZ · ARCHIVO 24 · v1.4</div><div class="name">¡ATRAPADO!</div><div id="objective">Graba las pruebas de la oficina</div><div id="progress">0 / 3</div><div id="remaining">3 pruebas restantes</div><div id="finalAlert"></div><div id="waypoint">↑ · Prueba cercana</div><div id="status">SIGILO</div><div id="awareness">SIN DETECTAR</div><div id="riskLabel">Margen para escapar · 100%</div><div id="riskTrack"><div id="riskBar"></div></div><div id="cloak">Q · CAMUFLAJE LISTO</div><div id="cloakTrack"><div id="cloakBar" style="width:100%"></div></div></div>
+<div class="panel" id="right"><div class="eyebrow">PLANO DE OFICINAS</div><canvas id="minimap" width="210" height="160"></canvas><div class="small">● Prueba · ● Salida</div><div id="ai">DIRECTOR · LOCAL</div><div id="flash">LUZ ON</div></div></div>
+<div id="lockerView" aria-hidden="true">
+ <svg viewBox="0 0 1200 720" preserveAspectRatio="none">
+  <defs>
+   <linearGradient id="steel" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#263d43"/><stop offset=".45" stop-color="#10252c"/><stop offset=".72" stop-color="#1f353c"/><stop offset="1" stop-color="#081419"/></linearGradient>
+   <mask id="slots"><rect width="1200" height="720" fill="white"/>
+    <rect x="210" y="166" width="780" height="28" rx="12" fill="black"/>
+    <rect x="150" y="226" width="900" height="260" rx="24" fill="black"/>
+    <rect x="210" y="519" width="780" height="25" rx="11" fill="black"/>
+   </mask>
+  </defs>
+  <rect width="1200" height="720" fill="url(#steel)" mask="url(#slots)"/>
+  <g fill="none" stroke="#071116" stroke-width="9">
+   <rect x="210" y="166" width="780" height="28" rx="12"/>
+   <rect x="150" y="226" width="900" height="260" rx="24"/>
+   <rect x="210" y="519" width="780" height="25" rx="11"/>
+  </g>
+  <g fill="none" stroke="#64808a" stroke-width="2" opacity=".65">
+   <rect x="206" y="162" width="788" height="36" rx="15"/>
+   <rect x="144" y="220" width="912" height="272" rx="29"/>
+   <rect x="206" y="515" width="788" height="33" rx="14"/>
+   <path d="M52 0V720 M1148 0V720 M0 105H1200 M0 598H1200"/>
+  </g>
+  <g fill="#61757a" stroke="#09181d" stroke-width="3">
+   <circle cx="28" cy="125" r="7"/><circle cx="1172" cy="125" r="7"/>
+   <circle cx="28" cy="578" r="7"/><circle cx="1172" cy="578" r="7"/>
+  </g>
+ </svg>
+ <div class="lockerTop"><span>●</span> ARMARIO · VISTA INTERIOR</div>
+ <div class="lockerExit"><span id="lockerWarning"></span><kbd>E</kbd> Abrir armario</div>
+</div>
+<div id="cross"></div><div id="prompt"></div><div id="dialogue"></div>
+<div id="record">● CÁMARA LISTA</div>
+<div id="controls"><span id="KeyW">W</span><span id="KeyA">A</span><span id="KeyS">S</span><span id="KeyD">D</span> mover · Mouse mirar · E grabar / salir · C agacharse · Shift correr · F linterna · Q camuflaje · V campo visual (prueba) · E esconderse · Esc pausa</div>
+<div id="movementHint" aria-live="polite"></div>
+<div id="lockHint">Haz clic en el escenario para mirar con el mouse.</div>
+<div id="screen">
+ <div class="snow" aria-hidden="true"></div>
+ <div class="intro">
+  <div class="introBrand"><span class="brandMark">✦</span><span>ARCHIVO 24 <i>·</i> SANTA CRUZ</span></div>
+  <div class="introRule"></div>
+  <div class="introTag">EXPEDIENTE 001 &nbsp; / &nbsp; TERROR NAVIDEÑO</div>
+  <h1>¡ATRAPADO!</h1>
+  <h2>Christmas Protocol</h2>
+  <p class="story">Los regalos desaparecieron de la alcaldía. Entrá al archivo, grabá tres pruebas y escapá antes de que el villano te encuentre.</p>
+  <div class="mission"><span>01 <b>Encontrá pruebas</b></span><span>02 <b>Escondete</b></span><span>03 <b>Escapá</b></span></div>
+  <button id="start">▶ &nbsp; Iniciar misión</button>
+  <details class="introSettings"><summary>Controles y ajustes</summary>
+   <div class="keys"><span><kbd>W A S D</kbd> Moverse</span><span><kbd>Mouse</kbd> Mirar</span><span><kbd>E</kbd> Grabar / esconderse</span><span><kbd>C</kbd> Agacharse</span><span><kbd>Shift</kbd> Correr</span><span><kbd>F</kbd> Linterna</span><span><kbd>Q</kbd> Camuflaje</span><span><kbd>V</kbd> Mostrar campo visual de prueba</span><span><kbd>Esc</kbd> Pausa</span></div>
+   <div class="settingRow"><label for="music">Música ambiental</label><input id="music" type="checkbox" checked></div><div class="settingRow"><label for="volume">Volumen</label><input id="volume" type="range" min="0" max="100" value="65"></div>
+   <div class="settingRow"><label for="sensitivity">Sensibilidad</label><input id="sensitivity" type="range" min="0.8" max="3" step="0.1" value="1.8"></div>
+   <p class="small">F enciende o apaga la linterna. El villano puede investigar el punto de luz. Q te oculta 2,5 segundos y recarga en 22. Los armarios permiten esconderte con E.</p>
+  </details>
+  <div class="settingRow difficultyRow"><label for="difficulty">Dificultad</label><select id="difficulty"><option value="tranquilo">Tranquilo</option><option value="intenso" selected>Intenso</option><option value="extremo">Extremo</option></select></div>
+  <div class="introFoot">◉ &nbsp; Recomendado usar audífonos <i>·</i> Prototipo 3D</div>
+ </div>
+ <div class="sceneCaption" aria-hidden="true"><span>● EN VIVO</span> &nbsp; CÁMARA 01 / RECEPCIÓN</div>
+</div>
+<div id="pause" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+ <div class="pauseCard"><div class="eyebrow">ARCHIVO 24 · MISIÓN EN PAUSA</div>
+ <h2 id="pauseTitle">Pausa</h2><p>La partida está detenida.</p>
+ <div class="pauseActions"><button id="resume">▶ Continuar</button><button id="restart">↻ Reiniciar partida</button><button id="mainMenu">Volver a la portada</button></div>
+ </div>
+</div>
+<div id="end"><div class="card"><div class="eyebrow">FIN DE LA MISIÓN</div><h1 id="endTitle"></h1><p id="endText"></p><button id="retry">↻ Reintentar</button></div></div>
+<script>/* GAME_BUNDLE */</script></body></html>

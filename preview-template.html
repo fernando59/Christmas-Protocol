@@ -1,0 +1,18 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>¡Atrapado! · Estudio de ambientación</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#101c29;color:#f6ecda;font:14px system-ui,sans-serif}body>canvas{position:fixed;inset:0;display:block;outline:none}
+.top{position:fixed;top:18px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;gap:12px}
+.brand,.lighting,.bottom{background:#10212be8;border:1px solid #74858a66;box-shadow:0 8px 28px #0005;backdrop-filter:blur(12px);border-radius:15px}
+.brand{padding:13px 18px}.eyebrow{font-size:10px;letter-spacing:.19em;font-weight:800;color:#e6c47f}.title{font-size:25px;font-weight:850;letter-spacing:-.055em;color:#ffda89}.sub{font-size:12px;color:#b9cbd0}
+.lighting{padding:6px;display:flex;gap:4px;pointer-events:auto}button{border:1px solid transparent;background:transparent;color:#c9d7da;font:700 13px system-ui;cursor:pointer;border-radius:9px;padding:9px 13px}button:hover{background:#35505c}button.active{background:#e3bc70;color:#15232b;border-color:#f3d18b}
+.bottom{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:9px 12px;display:flex;gap:6px;align-items:center;max-width:calc(100% - 24px);white-space:nowrap}
+.hint{font-size:11px;color:#c0ced1;padding:0 8px}.divider{width:1px;height:25px;background:#72838b66}
+#caption{position:fixed;left:22px;bottom:86px;max-width:350px;background:#10212bdc;border-left:3px solid #e4bb71;padding:11px 14px;border-radius:0 10px 10px 0;pointer-events:none}
+#caption strong{display:block;color:#ffda89;font-size:17px;margin-bottom:3px}#caption span{font-size:12px;color:#c9d8dc;line-height:1.4}
+@media(max-width:650px){.top{left:10px;right:10px;top:10px}.brand{padding:8px 10px}.title{font-size:18px}.hint,.divider,.sub{display:none}.bottom{gap:1px}button{padding:8px;font-size:11px}#caption{left:10px;bottom:65px}}
+</style></head><body>
+<div class="top"><div class="brand"><div class="eyebrow">ESTUDIO DE AMBIENTACIÓN · 01</div><div class="title">¡ATRAPADO!</div><div class="sub">Christmas Protocol · Santa Cruz</div></div><div class="lighting"><button id="night" class="active">Noche</button><button id="alert">Alerta</button></div></div>
+<div id="caption"><strong></strong><span></span><div id="assetStatus" style="font-size:10px;color:#a8cfb4;margin-top:5px">Geometría provisional</div></div>
+<div id="galleryMenu" style="display:none;position:fixed;top:90px;left:22px;background:#10212be8;padding:8px;border-radius:12px"><select id="modelSelect" style="font:700 14px system-ui;background:#203543;color:#ffe1a0;padding:8px;border:1px solid #a18856;border-radius:8px"><option value="villano.glb">Villano</option><option value="modulo-recepcion.glb">Recepción</option><option value="protagonista.glb">Protagonista</option><option value="escritorio.glb">Escritorio</option><option value="regalo.glb">Regalo</option></select></div>
+<div class="bottom"><button data-view="overview" class="active">Vista general</button><button data-view="reception">Recepción</button><button data-view="hall">Pasillo</button><button data-view="archive">Archivo</button><button data-view="models">Modelos</button><span class="divider"></span><span class="hint">Arrastrar · rueda para zoom</span><button id="reset">↺</button></div>
+<script>/* PREVIEW_BUNDLE */</script></body></html>

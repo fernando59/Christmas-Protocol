@@ -1,0 +1,117 @@
+{
+    "theme":  "Christmas Protocol · alcaldía ficticia de Santa Cruz",
+    "provider":  "Tripo Studio MCP",
+    "generationStatus":  "exported_structurally_verified",
+    "assets":  [
+                   {
+                       "file":  "modulo-recepcion.glb",
+                       "priority":  1,
+                       "role":  "Mostrador y conjunto de recepción decorativo",
+                       "fallback":  "Mostrador construido con BoxGeometry y rótulo mural de art-scene.js",
+                       "prompt":  "Stylized low-poly municipal reception counter module for a Christmas stealth horror game set in fictional Santa Cruz, Bolivia. A freestanding L-shaped worn dark wood counter, bottle green panels, brass trim, old computer and paper folders, subtle red and gold Christmas garland. Hand-painted game textures, readable chunky shapes, clean geometry, no people, no pedestal, no background, no text. Grounded origin, front-facing, export textured GLB.",
+                       "generation":  {
+                                          "taskId":  "01a2b3f9-a6a1-74bc-8962-8b7dee28fc42",
+                                          "exportId":  "01a2b3fb-f1d4-729b-9687-3420b786c442",
+                                          "modelId":  "01a2b3fb-9178-774c-a0ca-98d39ec61a83",
+                                          "status":  "exported_verified",
+                                          "bytes":  10039340,
+                                          "dimensionsXYZ":  [
+                                                                0.776,
+                                                                0.908,
+                                                                1
+                                                            ],
+                                          "requiredExtensions":  [
+                                                                     "KHR_mesh_quantization",
+                                                                     "EXT_meshopt_compression"
+                                                                 ],
+                                          "verification":  "GLB 2 header, declared length and scene metadata; visual orientation unverified"
+                                      }
+                   },
+                   {
+                       "file":  "villano.glb",
+                       "priority":  2,
+                       "role":  "Villano ficticio perseguidor",
+                       "fallback":  "Personaje geométrico existente en game.js",
+                       "prompt":  "Original fictional comical municipal office villain for a stylized Christmas stealth horror video game set in Santa Cruz, Bolivia. Full body, oversized dark burgundy suit, crooked red Santa hat, dark shoes, exaggerated suspicious expression, brass accents, slightly hunched silhouette. No resemblance to real people. Neutral standing pose, arms slightly away from body, feet flat, no pedestal, no background. Hand-painted low-poly game textures, clean topology, textured GLB.",
+                       "generation":  {
+                                          "taskId":  "01a2b3fc-42b3-70c9-a410-c6f9f90b6a5c",
+                                          "exportId":  "01a2b3fd-d13d-7330-9e44-666e4fb1d506",
+                                          "modelId":  "01a2b3fd-a79d-7ef1-8e9d-2acbca2bd770",
+                                          "status":  "exported_verified",
+                                          "bytes":  9375208,
+                                          "dimensionsXYZ":  [
+                                                                0.399,
+                                                                1,
+                                                                0.506
+                                                            ],
+                                          "requiredExtensions":  [
+                                                                     "KHR_mesh_quantization",
+                                                                     "EXT_meshopt_compression"
+                                                                 ],
+                                          "verification":  "GLB 2 header, declared length and scene metadata; visual orientation unverified"
+                                      }
+                   },
+                   {
+                       "file":  "escritorio.glb",
+                       "priority":  3,
+                       "role":  "Escritorio reutilizable opcional",
+                       "fallback":  "Cajas geométricas de escritorio en game.js",
+                       "prompt":  "Single stylized old municipal office desk for a Christmas stealth horror game, dark worn wood, metal drawers, small vintage computer and paper folders, subtle bottle green and brass accents. Hand-painted low-poly video game asset, isolated object, clean silhouette, no background, no readable text, textured GLB.",
+                       "generation":  {
+                                          "taskId":  "01a2b3fe-951a-7d46-88d8-19235cea5f4a",
+                                          "exportId":  "01a2b401-a8a1-7a51-96d7-5d5c7219effe",
+                                          "modelId":  "01a2b400-5929-7b56-9074-f94ff665806a",
+                                          "status":  "exported_verified",
+                                          "bytes":  10582756,
+                                          "dimensionsXYZ":  [
+                                                                0.535,
+                                                                0.674,
+                                                                1
+                                                            ],
+                                          "requiredExtensions":  [
+                                                                     "KHR_mesh_quantization",
+                                                                     "EXT_meshopt_compression"
+                                                                 ],
+                                          "verification":  "GLB 2 header, declared length and scene metadata; visual orientation unverified"
+                                      }
+                   },
+                   {
+                       "file":  "regalo.glb",
+                       "priority":  4,
+                       "role":  "Objeto de investigación opcional",
+                       "fallback":  "Regalo y documento geométricos",
+                       "prompt":  "Single stylized Christmas gift box, deep red wrapping, large warm gold ribbon, small white envelope tucked under ribbon, hand-painted low-poly game asset, slightly worn cartoon horror aesthetic, clean silhouette, isolated object, no background, no text, textured GLB.",
+                       "generation":  {
+                                          "taskId":  "01a2b402-3d26-7ede-acd3-1d4d3440ce05",
+                                          "exportId":  "01a2b406-7a12-7466-a1f5-3c38c55e1b4d",
+                                          "modelId":  "01a2b403-d133-7d2a-bac6-9d54dc780ac5",
+                                          "status":  "exported_verified",
+                                          "bytes":  8964636,
+                                          "dimensionsXYZ":  [
+                                                                0.822,
+                                                                1,
+                                                                0.793
+                                                            ],
+                                          "requiredExtensions":  [
+                                                                     "KHR_mesh_quantization",
+                                                                     "EXT_meshopt_compression"
+                                                                 ],
+                                          "verification":  "GLB 2 header, declared length and scene metadata; visual orientation unverified"
+                                      }
+                   },
+                   {
+                       "file":  "protagonista.glb",
+                       "priority":  5,
+                       "role":  "Fiscalizador protagonista inspirado en Mamén",
+                       "fallback":  "Personaje provisional del juego",
+                       "prompt":  "Original stylized low-poly Christmas stealth horror game protagonist, a friendly determined municipal inspector inspired by Mamén, wearing a white shirt, blue jeans and a red Santa hat with white trim. Full body, simple dark shoes, expressive cartoon face, slightly exaggerated proportions, neutral standing pose with arms slightly away from body, feet flat. Hand-painted game textures, clean silhouette, no pedestal, no background, no text, textured GLB.",
+                       "generation":  {
+                                          "status":  "exported_verified",
+                                          "modelId":  "01a2b408-4a05-7cb9-acc1-96bf5e9a324e",
+                                          "taskId":  "01a2b407-1d3e-70d3-9518-6d7e2b4359ad",
+                                          "exportId":  "01a2b408-591e-77c5-b35f-671b1c6f32f9"
+                                      }
+                   }
+               ],
+    "generationNote":  "Five standard Tripo Studio generations exported to GLB. Front orientation and visual appearance require viewer review."
+}
