@@ -19,9 +19,9 @@ También se puede abrir index.html o preview.html directamente. En ese modo se u
 
 ## Controles
 
-- WASD mueve y el mouse controla la cámara.
+- WASD mueve y el mouse controla la cámara. Si el navegador bloquea la captura, arrastrá para mirar o usá las flechas.
 - E registra pruebas, entra o sale de armarios y activa la salida con 3/3.
-- C agacha, Shift corre y F enciende o apaga la linterna.
+- C agacha, Shift corre, R alterna la carrera y F enciende o apaga la linterna.
 - Q activa el camuflaje durante 2,5 segundos, con 22 segundos de recarga.
 - V muestra u oculta el campo visual de prueba.
 - Esc abre el menú de pausa.

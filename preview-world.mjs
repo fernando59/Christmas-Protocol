@@ -109,6 +109,10 @@ function roomAt(p){
  if(x>=15&&x<=19&&z>=10&&z<=14)return 'deposito';
  return 'pasillo';
 }
+// Conservamos las luminarias visibles y limitamos las luces que iluminan la escena.
+const ceilingCandidates=[];
+for(let z=0;z<rows;z++)for(let x=0;x<cols;x++)if(open(x,z)&&(x*7+z*3)%13===0)ceilingCandidates.push(x+','+z);
+const ceilingLightCells=new Set(Array.from({length:Math.min(5,ceilingCandidates.length)},(_,i)=>ceilingCandidates[Math.floor(i*ceilingCandidates.length/Math.min(5,ceilingCandidates.length))]));
 const wall=0x34505b,trim=0xb89b63,dark=0x202d39,wood=0x624035;
 box(0,-.18,0,cols*S,.3,rows*S,0x384652);
 
@@ -124,7 +128,7 @@ for(let z=0;z<rows;z++)for(let x=0;x<cols;x++){
   box(p.x,-.015,p.z,S-.035,.025,S-.035,(x+z)%2?0x405260:0x445766);
   if((x*7+z*3)%13===0){
    box(p.x,3.35,p.z,1.3,.08,.45,0xffc471,scene,0x9b581d);
-   let light=new T.PointLight(0xffbb75,9,8,2);light.position.set(p.x,2.9,p.z);scene.add(light);
+   if(ceilingLightCells.has(x+','+z)){let light=new T.PointLight(0xffbb75,9,8,2);light.position.set(p.x,2.9,p.z);scene.add(light)}
   }
  }
 }
@@ -172,7 +176,7 @@ for(let [cx,cz,title,color] of [[3,2,'ARCHIVO',0xe6ad62],[17,2,'TESORERÍA',0x6e
  if(!foundFace)continue;
  let {x,z,wall:[dx,dz]}=foundFace,p=pos(x,z);
  sign(title,new T.Vector3(p.x+dx*(S/2-.09),2.1,p.z+dz*(S/2-.09)),Math.atan2(-dx,-dz));
- let lamp=new T.PointLight(color,5,4,2);lamp.position.set(p.x,2.6,p.z);scene.add(lamp);
+ 
 }
 
 // Armarios de escondite junto a paredes. El punto de interacción queda en el pasillo.
@@ -231,8 +235,8 @@ for(let [x,z] of [[2,3],[17,3],[3,12],[17,12],[8,10]]){
 const glowGeo=new T.CircleGeometry(1,24);
 const glowMats=[0xffb953,0x55d9ae,0xff625a].map(color=>new T.MeshBasicMaterial({color,transparent:true,opacity:.12,depthWrite:false,blending:T.AdditiveBlending}));
 for(let [x,z] of [[3,2],[17,2],[3,11],[17,11],[9,3],[9,11]]){
- let p=pos(x,z),light=new T.PointLight(0xffc077,8,5,2);
- light.position.set(p.x,2.8,p.z);scene.add(light);
+ let p=pos(x,z);
+ if(x===9){let light=new T.PointLight(0xffc077,8,5,2);light.position.set(p.x,2.8,p.z);scene.add(light)}
  for(let j=0;j<3;j++){
   let o=new T.Mesh(glowGeo,glowMats[j]);o.rotation.x=-Math.PI/2;
   o.scale.set(.65,.65,1);o.position.set(p.x+(j-1)*.8,.012,p.z);scene.add(o);

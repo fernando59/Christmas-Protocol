@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>¡Atrapado! — Christmas Protocol</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101b26;color:#f3e9d1;font:15px system-ui,sans-serif;overflow:hidden}canvas{display:block}body>canvas{position:fixed;inset:0}
+*{box-sizing:border-box}body{margin:0;background:#101b26;color:#f3e9d1;font:15px system-ui,sans-serif;overflow:hidden}canvas{display:block}body>canvas{position:fixed;inset:0;user-select:none;-webkit-user-select:none;touch-action:none}
 #vignette{outline:5px solid rgba(255,50,35,var(--risk,0));outline-offset:-5px;position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 110px #03080bb0}#vignette.hiddenView{box-shadow:inset 0 0 100px 35px #102b40df}#vignette.alarm{box-shadow:inset 0 0 125px 28px #b31e18bb}
 #hud{position:fixed;inset:0;pointer-events:none;padding:22px;display:flex;justify-content:space-between;align-items:flex-start}
 .panel{background:#10212be8;border:1px solid #70828577;border-radius:13px;padding:13px 16px;box-shadow:0 8px 24px #0004}
@@ -24,7 +24,7 @@ h2{font-size:26px;color:#f6eedb;margin:0 0 15px;letter-spacing:-.04em}.card p{li
 kbd{background:#2b424e;border:1px solid #5a6d75;border-radius:5px;padding:2px 5px;font:700 11px system-ui;color:#f5e6c5}
 #difficulty{background:#213945;color:#ffe2a4;border:1px solid #647783;border-radius:8px;padding:8px;font:700 14px system-ui;margin:0 0 15px 8px}button{border:0;border-radius:10px;background:#f4c76e;color:#172630;font:800 16px system-ui;padding:12px 22px;cursor:pointer}button:hover{background:#ffe19c}
 .small{font-size:11px;color:#91a8b4;margin-top:10px}
-#lockHint{display:none;position:fixed;top:43%;left:50%;transform:translateX(-50%);background:#10212b;padding:12px;border-radius:9px;pointer-events:none}
+#lockHint{display:none;position:fixed;bottom:55px;right:20px;background:#10212b;padding:12px;border-radius:9px;pointer-events:none}
 #record{position:fixed;right:25px;bottom:68px;border:2px solid #5d7884;background:#10212bd9;border-radius:12px;padding:9px 13px;color:#f7e1b0;font:700 11px system-ui;letter-spacing:.12em;pointer-events:none;opacity:0;transition:opacity .15s}
 #record.captured{opacity:1;color:#8be2b6;border-color:#8be2b6}
 body:has(#screen[style*="display: none"]):not(:has(#end[style*="display: grid"])) #record{opacity:1}
@@ -83,7 +83,7 @@ body:has(#screen:not([style*="display: none"])) #dialogue{display:none}
 .ended #lockerView,.ended #hud,.ended #controls,.ended #cross,.ended #prompt,.ended #record,.ended #dialogue,.ended #movementHint{display:none!important}
 </style></head><body>
 <div id="vignette"></div>
-<div id="hud"><div class="panel"><div class="eyebrow">SANTA CRUZ · ARCHIVO 24 · v1.4</div><div class="name">¡ATRAPADO!</div><div id="objective">Graba las pruebas de la oficina</div><div id="progress">0 / 3</div><div id="remaining">3 pruebas restantes</div><div id="finalAlert"></div><div id="waypoint">↑ · Prueba cercana</div><div id="status">SIGILO</div><div id="awareness">SIN DETECTAR</div><div id="riskLabel">Margen para escapar · 100%</div><div id="riskTrack"><div id="riskBar"></div></div><div id="cloak">Q · CAMUFLAJE LISTO</div><div id="cloakTrack"><div id="cloakBar" style="width:100%"></div></div></div>
+<div id="hud"><div class="panel"><div class="eyebrow">SANTA CRUZ · ARCHIVO 24 · v1.5</div><div class="name">¡ATRAPADO!</div><div id="objective">Graba las pruebas de la oficina</div><div id="progress">0 / 3</div><div id="remaining">3 pruebas restantes</div><div id="finalAlert"></div><div id="waypoint">↑ · Prueba cercana</div><div id="status">SIGILO</div><div id="awareness">SIN DETECTAR</div><div id="riskLabel">Margen para escapar · 100%</div><div id="riskTrack"><div id="riskBar"></div></div><div id="cloak">Q · CAMUFLAJE LISTO</div><div id="cloakTrack"><div id="cloakBar" style="width:100%"></div></div></div>
 <div class="panel" id="right"><div class="eyebrow">PLANO DE OFICINAS</div><canvas id="minimap" width="210" height="160"></canvas><div class="small">● Prueba · ● Salida</div><div id="ai">DIRECTOR · LOCAL</div><div id="flash">LUZ ON</div></div></div>
 <div id="lockerView" aria-hidden="true">
  <svg viewBox="0 0 1200 720" preserveAspectRatio="none">
@@ -117,9 +117,9 @@ body:has(#screen:not([style*="display: none"])) #dialogue{display:none}
 </div>
 <div id="cross"></div><div id="prompt"></div><div id="dialogue"></div>
 <div id="record">● CÁMARA LISTA</div>
-<div id="controls"><span id="KeyW">W</span><span id="KeyA">A</span><span id="KeyS">S</span><span id="KeyD">D</span> mover · Mouse mirar · E grabar / salir · C agacharse · Shift correr · F linterna · Q camuflaje · V campo visual (prueba) · E esconderse · Esc pausa</div>
+<div id="controls"><span id="KeyW">W</span><span id="KeyA">A</span><span id="KeyS">S</span><span id="KeyD">D</span> mover · Mouse mirar · E grabar / salir · C agacharse · Shift / R correr · F linterna · Q camuflaje · V campo visual (prueba) · E esconderse · Esc pausa</div>
 <div id="movementHint" aria-live="polite"></div>
-<div id="lockHint">Haz clic en el escenario para mirar con el mouse.</div>
+<div id="lockHint">Arrastrá para mirar o girá con las flechas. Clic para capturar el mouse.</div>
 <div id="screen">
  <div class="snow" aria-hidden="true"></div>
  <div class="intro">
@@ -132,7 +132,7 @@ body:has(#screen:not([style*="display: none"])) #dialogue{display:none}
   <div class="mission"><span>01 <b>Encontrá pruebas</b></span><span>02 <b>Escondete</b></span><span>03 <b>Escapá</b></span></div>
   <button id="start">▶ &nbsp; Iniciar misión</button>
   <details class="introSettings"><summary>Controles y ajustes</summary>
-   <div class="keys"><span><kbd>W A S D</kbd> Moverse</span><span><kbd>Mouse</kbd> Mirar</span><span><kbd>E</kbd> Grabar / esconderse</span><span><kbd>C</kbd> Agacharse</span><span><kbd>Shift</kbd> Correr</span><span><kbd>F</kbd> Linterna</span><span><kbd>Q</kbd> Camuflaje</span><span><kbd>V</kbd> Mostrar campo visual de prueba</span><span><kbd>Esc</kbd> Pausa</span></div>
+   <div class="keys"><span><kbd>W A S D</kbd> Moverse</span><span><kbd>Mouse</kbd> Mirar</span><span><kbd>E</kbd> Grabar / esconderse</span><span><kbd>C</kbd> Agacharse</span><span><kbd>Shift</kbd> Correr</span><span><kbd>R</kbd> Alternar carrera</span><span><kbd>F</kbd> Linterna</span><span><kbd>Q</kbd> Camuflaje</span><span><kbd>V</kbd> Mostrar campo visual de prueba</span><span><kbd>Esc</kbd> Pausa</span></div>
    <div class="settingRow"><label for="music">Música ambiental</label><input id="music" type="checkbox" checked></div><div class="settingRow"><label for="volume">Volumen</label><input id="volume" type="range" min="0" max="100" value="65"></div>
    <div class="settingRow"><label for="sensitivity">Sensibilidad</label><input id="sensitivity" type="range" min="0.8" max="3" step="0.1" value="1.8"></div>
    <p class="small">F enciende o apaga la linterna. El villano puede investigar el punto de luz. Q te oculta 2,5 segundos y recarga en 22. Los armarios permiten esconderte con E.</p>
